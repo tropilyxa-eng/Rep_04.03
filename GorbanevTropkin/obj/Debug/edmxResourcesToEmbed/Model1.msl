@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище GorbanevTropkinModelContainer" CdmEntityContainer="GorbanevTropkinEntities1">
+    <EntitySetMapping Name="Napolnenie_zakaza">
+      <EntityTypeMapping TypeName="GorbanevTropkinModel.Napolnenie_zakaza">
+        <MappingFragment StoreEntitySet="Napolnenie_zakaza">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Номер_заказа" ColumnName="Номер заказа" />
+          <ScalarProperty Name="Артикул" ColumnName="Артикул" />
+          <ScalarProperty Name="Количество_товаров" ColumnName="Количество товаров" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Polzovateli">
+      <EntityTypeMapping TypeName="GorbanevTropkinModel.Polzovateli">
+        <MappingFragment StoreEntitySet="Polzovateli">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Роль" ColumnName="Роль" />
+          <ScalarProperty Name="ФИО" ColumnName="ФИО" />
+          <ScalarProperty Name="Логин" ColumnName="Логин" />
+          <ScalarProperty Name="Пароль" ColumnName="Пароль" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Punkty_vydachi">
+      <EntityTypeMapping TypeName="GorbanevTropkinModel.Punkty_vydachi">
+        <MappingFragment StoreEntitySet="Punkty_vydachi">
+          <ScalarProperty Name="Код" ColumnName="Код" />
+          <ScalarProperty Name="Адрес" ColumnName="Адрес" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tovary">
+      <EntityTypeMapping TypeName="GorbanevTropkinModel.Tovary">
+        <MappingFragment StoreEntitySet="Tovary">
+          <ScalarProperty Name="Артикул" ColumnName="Артикул" />
+          <ScalarProperty Name="Наименование_" ColumnName="Наименование " />
+          <ScalarProperty Name="Единица" ColumnName="Единица" />
+          <ScalarProperty Name="Цена" ColumnName="Цена" />
+          <ScalarProperty Name="Поставщик" ColumnName="Поставщик" />
+          <ScalarProperty Name="Производитель" ColumnName="Производитель" />
+          <ScalarProperty Name="Категория_" ColumnName="Категория " />
+          <ScalarProperty Name="Действующая_скидка" ColumnName="Действующая скидка" />
+          <ScalarProperty Name="Кол_во_на_складе" ColumnName="Кол-во на складе" />
+          <ScalarProperty Name="Описание_" ColumnName="Описание " />
+          <ScalarProperty Name="Фото" ColumnName="Фото" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Zakazy">
+      <EntityTypeMapping TypeName="GorbanevTropkinModel.Zakazy">
+        <MappingFragment StoreEntitySet="Zakazy">
+          <ScalarProperty Name="Номер_заказа" ColumnName="Номер заказа" />
+          <ScalarProperty Name="Дата_заказа" ColumnName="Дата заказа" />
+          <ScalarProperty Name="Дата_доставки" ColumnName="Дата доставки" />
+          <ScalarProperty Name="Код_пункта_выдачи" ColumnName="Код пункта выдачи" />
+          <ScalarProperty Name="Код_пользователя" ColumnName="Код пользователя" />
+          <ScalarProperty Name="Код_для_получения" ColumnName="Код для получения" />
+          <ScalarProperty Name="Статус_заказа" ColumnName="Статус заказа" />
+          <ScalarProperty Name="Код" ColumnName="Код" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

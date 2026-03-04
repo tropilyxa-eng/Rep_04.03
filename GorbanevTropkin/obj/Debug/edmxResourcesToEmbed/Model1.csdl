@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="GorbanevTropkinModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Napolnenie_zakaza">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="Int32" Nullable="false" />
+    <Property Name="Номер_заказа" Type="Int32" Nullable="false" />
+    <Property Name="Артикул" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Количество_товаров" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Tovary" Relationship="Self.FK_Napolnenie_zakaza_Tovary" FromRole="Napolnenie_zakaza" ToRole="Tovary" />
+    <NavigationProperty Name="Zakazy" Relationship="Self.FK_Zakazy_Napolnenie_zakaza" FromRole="Napolnenie_zakaza" ToRole="Zakazy" />
+  </EntityType>
+  <EntityType Name="Polzovateli">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="Int32" Nullable="false" />
+    <Property Name="Роль" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ФИО" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Логин" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Пароль" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Zakazy" Relationship="Self.FK_Zakazy_Polzovateli" FromRole="Polzovateli" ToRole="Zakazy" />
+  </EntityType>
+  <EntityType Name="Punkty_vydachi">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Код" Type="Int32" Nullable="false" />
+    <Property Name="Адрес" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Zakazy" Relationship="Self.FK_Zakazy_Punkty_vydachi" FromRole="Punkty_vydachi" ToRole="Zakazy" />
+  </EntityType>
+  <EntityType Name="Tovary">
+    <Key>
+      <PropertyRef Name="Артикул" />
+    </Key>
+    <Property Name="Артикул" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Наименование_" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Единица" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Цена" Type="Double" Nullable="false" />
+    <Property Name="Поставщик" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Производитель" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Категория_" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Действующая_скидка" Type="Int32" Nullable="false" />
+    <Property Name="Кол_во_на_складе" Type="Int32" Nullable="false" />
+    <Property Name="Описание_" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Фото" Type="Binary" MaxLength="Max" FixedLength="false" Nullable="false" />
+    <NavigationProperty Name="Napolnenie_zakaza" Relationship="Self.FK_Napolnenie_zakaza_Tovary" FromRole="Tovary" ToRole="Napolnenie_zakaza" />
+  </EntityType>
+  <EntityType Name="Zakazy">
+    <Key>
+      <PropertyRef Name="Код" />
+    </Key>
+    <Property Name="Номер_заказа" Type="Int32" Nullable="false" />
+    <Property Name="Дата_заказа" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Дата_доставки" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Код_пункта_выдачи" Type="Int32" Nullable="false" />
+    <Property Name="Код_пользователя" Type="Int32" Nullable="false" />
+    <Property Name="Код_для_получения" Type="Int32" Nullable="false" />
+    <Property Name="Статус_заказа" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <NavigationProperty Name="Napolnenie_zakaza" Relationship="Self.FK_Zakazy_Napolnenie_zakaza" FromRole="Zakazy" ToRole="Napolnenie_zakaza" />
+    <NavigationProperty Name="Polzovateli" Relationship="Self.FK_Zakazy_Polzovateli" FromRole="Zakazy" ToRole="Polzovateli" />
+    <NavigationProperty Name="Punkty_vydachi" Relationship="Self.FK_Zakazy_Punkty_vydachi" FromRole="Zakazy" ToRole="Punkty_vydachi" />
+  </EntityType>
+  <Association Name="FK_Napolnenie_zakaza_Tovary">
+    <End Role="Tovary" Type="Self.Tovary" Multiplicity="1" />
+    <End Role="Napolnenie_zakaza" Type="Self.Napolnenie_zakaza" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tovary">
+        <PropertyRef Name="Артикул" />
+      </Principal>
+      <Dependent Role="Napolnenie_zakaza">
+        <PropertyRef Name="Артикул" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Zakazy_Napolnenie_zakaza">
+    <End Role="Napolnenie_zakaza" Type="Self.Napolnenie_zakaza" Multiplicity="1" />
+    <End Role="Zakazy" Type="Self.Zakazy" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Napolnenie_zakaza">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Zakazy">
+        <PropertyRef Name="Номер_заказа" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Zakazy_Polzovateli">
+    <End Role="Polzovateli" Type="Self.Polzovateli" Multiplicity="1" />
+    <End Role="Zakazy" Type="Self.Zakazy" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Polzovateli">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Zakazy">
+        <PropertyRef Name="Код_пользователя" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Zakazy_Punkty_vydachi">
+    <End Role="Punkty_vydachi" Type="Self.Punkty_vydachi" Multiplicity="1" />
+    <End Role="Zakazy" Type="Self.Zakazy" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Punkty_vydachi">
+        <PropertyRef Name="Код" />
+      </Principal>
+      <Dependent Role="Zakazy">
+        <PropertyRef Name="Код_пункта_выдачи" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="GorbanevTropkinEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Napolnenie_zakaza" EntityType="Self.Napolnenie_zakaza" />
+    <EntitySet Name="Polzovateli" EntityType="Self.Polzovateli" />
+    <EntitySet Name="Punkty_vydachi" EntityType="Self.Punkty_vydachi" />
+    <EntitySet Name="Tovary" EntityType="Self.Tovary" />
+    <EntitySet Name="Zakazy" EntityType="Self.Zakazy" />
+    <AssociationSet Name="FK_Napolnenie_zakaza_Tovary" Association="Self.FK_Napolnenie_zakaza_Tovary">
+      <End Role="Tovary" EntitySet="Tovary" />
+      <End Role="Napolnenie_zakaza" EntitySet="Napolnenie_zakaza" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Zakazy_Napolnenie_zakaza" Association="Self.FK_Zakazy_Napolnenie_zakaza">
+      <End Role="Napolnenie_zakaza" EntitySet="Napolnenie_zakaza" />
+      <End Role="Zakazy" EntitySet="Zakazy" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Zakazy_Polzovateli" Association="Self.FK_Zakazy_Polzovateli">
+      <End Role="Polzovateli" EntitySet="Polzovateli" />
+      <End Role="Zakazy" EntitySet="Zakazy" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Zakazy_Punkty_vydachi" Association="Self.FK_Zakazy_Punkty_vydachi">
+      <End Role="Punkty_vydachi" EntitySet="Punkty_vydachi" />
+      <End Role="Zakazy" EntitySet="Zakazy" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
